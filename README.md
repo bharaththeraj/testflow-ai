@@ -4,13 +4,11 @@ A compact, browser-based prototype for the assessment workflow: acceptance crite
 
 ## Run it
 
-Note: To view the architecture diagram and other formatting in this README, open `README.md` in VS Code and enable **Markdown Preview** by pressing keys (`Cmd + Shift + V` on macOS or `Ctrl + Shift + V` on Windows/Linux). You can still view the content of this file without this, but formatting will not apply accurately.
-
 1. Open a terminal application.
-2. Move into the project folder:
+2. Move into the project folder. The path below is an **example only**—replace it with the location where you saved or cloned `testflow-ai`:
 
 ```bash
-cd /userName/documents/testFlow-AI
+cd /Users/your-user-name/Documents/testflow-ai
 ```
 
 3. Start the local web server:
@@ -60,11 +58,13 @@ flowchart LR
 `playwright-demo/` contains a self-contained Login application and executable Playwright suite for the five default acceptance criteria.
 
 1. Open a terminal application.
-2. Move into the Playwright demo folder:
+2. Move into the `playwright-demo` folder inside the project. If you completed the previous **Run it** steps and are already in the project folder, use:
 
 ```bash
-cd /documents/userName/projectFolder/playwright-demo
+cd playwright-demo
 ```
+
+If you start from a new terminal window instead, first move to your own local `testflow-ai` folder (using your actual path), then run `cd playwright-demo`.
 
 3. Install the project dependencies:
 
