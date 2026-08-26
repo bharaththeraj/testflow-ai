@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TestFlow AI - QA automation workspace</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <link rel="stylesheet" href="./overrides.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <a class="brand" href="#top"><span class="brand-mark">✓</span>TestFlow <em>AI</em></a>
+        <div class="demo-note"><span></span> Prototype mode · deterministic AI</div>
+      </header>
+
+      <section class="hero" id="top">
+        <div>
+          <p class="eyebrow">AI-assisted QA workflow</p>
+          <h1>From acceptance criteria to a reviewable test suite.</h1>
+          <p class="lede">Generate structured UI and API cases, approve the work that matters, then turn it into Playwright automation.</p>
+        </div>
+        <div class="progress" aria-label="Workflow progress">
+          <span class="active">1<br><small>Define</small></span><i></i><span>2<br><small>Review</small></span><i></i><span>3<br><small>Automate</small></span><i></i><span>4<br><small>Analyze</small></span>
+        </div>
+      </section>
+
+      <section class="grid intake">
+        <article class="panel criteria-panel">
+          <div class="panel-heading"><div><p class="eyebrow">01 · Feature brief</p><h2>Login</h2></div><span class="badge">Ready</span></div>
+          <label for="criteria">Acceptance criteria</label>
+          <textarea id="criteria" rows="7">• User can log in with valid credentials
+• Invalid credentials should show an error
+• Username and password are mandatory
+• Locked users cannot log in
+• Login API returns appropriate status codes</textarea>
+          <div class="actions"><button class="primary" id="generate">Generate test cases <span>→</span></button><button class="text-button" id="reset">Reset demo</button></div>
+        </article>
+        <article class="panel manual-panel">
+          <div class="panel-heading"><div><p class="eyebrow">Manual input</p><h2>Add a test case</h2></div></div>
+          <label for="manual-title">Scenario title</label>
+          <input id="manual-title" placeholder="e.g. Session expires after timeout" />
+          <div class="two-col"><div><label for="manual-type">Coverage</label><select id="manual-type"><option>UI</option><option>API</option></select></div><div><label for="manual-expected">Expected result</label><input id="manual-expected" placeholder="What should happen?" /></div></div>
+          <button class="secondary full" id="add-manual">Add manual case</button>
+        </article>
+      </section>
+
+      <section class="panel cases-section" id="cases-section">
+        <div class="panel-heading"><div><p class="eyebrow">02 · Human review</p><h2>Test cases <span id="case-count">0</span></h2></div><div class="legend"><span><b class="ui-dot"></b>UI</span><span><b class="api-dot"></b>API</span><span><b class="manual-dot"></b>Manual</span></div></div>
+        <p class="empty-state" id="empty-state">Generate test cases from the feature brief to start the review.</p>
+        <div class="case-list" id="case-list"></div>
+        <div class="review-footer" id="review-footer" hidden><span id="approval-summary">0 approved</span><button class="primary" id="create-scripts">Generate Playwright scripts <span>→</span></button></div>
+      </section>
+
+      <section class="automation grid" id="automation-section" hidden>
+        <article class="panel script-panel">
+          <div class="panel-heading"><div><p class="eyebrow">03 · Test-by-test review</p><h2>Generated test blocks</h2></div><span class="badge">Review each</span></div>
+          <div id="generated-blocks"></div>
+        </article>
+        <article class="panel script-panel">
+          <div class="panel-heading"><div><p class="eyebrow">Approved suite</p><h2>Ready to run</h2></div><span class="badge" id="approved-count">0 accepted</span></div>
+          <textarea id="approved-suite" aria-label="Approved Playwright suite" readonly spellcheck="false"></textarea>
+          <button class="primary full" id="run-approved" disabled>Run approved tests <span>→</span></button>
+        </article>
+      </section>
+      <section class="panel execution-panel" id="execution-panel" hidden>
+          <div class="panel-heading"><div><p class="eyebrow">04 · Execution report</p><h2>Sample run summary</h2></div><span class="badge warning">3 need analysis</span></div>
+          <div class="metrics"><div><strong>2</strong><span>Passed</span></div><div><strong class="danger">3</strong><span>Failed</span></div><div><strong>18.7s</strong><span>Duration</span></div></div>
+          <div class="failure"><span class="failure-icon">!</span><div><strong>UI-002 · Mandatory credentials</strong><p>Expected <code>Username is required</code>, received <code>Please enter a username</code>.</p></div></div>
+          <div class="failure"><span class="failure-icon">!</span><div><strong>UI-003 · Invalid credentials</strong><p>Timed out waiting for <code>[data-testid="login-error"]</code> after the API returned 401.</p></div></div>
+          <div class="failure"><span class="failure-icon">!</span><div><strong>API-001 · Login status codes</strong><p>Expected locked-user request to return 423, but received 503 from the authentication service.</p></div></div>
+          <button class="secondary full" id="analyze">Analyze 3 failures with AI <span>→</span></button>
+      </section>
+
+      <section class="analysis-card" id="analysis-card" hidden>
+        <div class="analysis-icon">✦</div>
+        <div class="analysis-content">
+          <p class="eyebrow">AI failure analysis</p>
+          <h2>3 failures need follow-up</h2>
+          <p class="analysis-summary">Each finding below separates the observed failure from the likely cause and the next action to take.</p>
+
+          <div class="analysis-findings">
+            <article class="analysis-finding assertion-finding">
+              <div class="finding-header"><div><span class="finding-kind">Assertion mismatch</span><h3>UI-002 · Mandatory credentials</h3></div><span class="finding-confidence">89% confidence</span></div>
+              <div class="finding-details"><div><strong>Potential root cause</strong><p>The validation message changed from <code>Username is required</code> to <code>Please enter a username</code>. The test assertion is likely stale.</p></div><div><strong>What to do next</strong><p>Confirm the intended product copy. Update the expected assertion if the new message is correct; otherwise raise a UI defect.</p></div></div>
+              <p class="finding-evidence"><strong>Evidence:</strong> assertion expected/received text mismatch.</p>
+            </article>
+
+            <article class="analysis-finding locator-finding">
+              <div class="finding-header"><div><span class="finding-kind">Script / locator issue</span><h3>UI-003 · Invalid credentials</h3></div><span class="finding-confidence">92% confidence</span></div>
+              <div class="finding-details"><div><strong>Potential root cause</strong><p>The API returned 401 as expected, but the test could not find <code>[data-testid="login-error"]</code>. The banner may not render, or its test ID may have changed.</p></div><div><strong>What to do next</strong><p>Inspect the trace and page DOM after the 401 response. Restore a stable error-banner test ID or update the Page Object locator.</p></div></div>
+              <p class="finding-evidence"><strong>Evidence:</strong> selector timeout after a valid authentication failure response.</p>
+            </article>
+
+            <article class="analysis-finding environment-finding">
+              <div class="finding-header"><div><span class="finding-kind">Environment issue</span><h3>API-001 · Login status codes</h3></div><span class="finding-confidence">86% confidence</span></div>
+              <div class="finding-details"><div><strong>Potential root cause</strong><p>The locked-user request should return 423, but the authentication service returned 503. A dependent service is likely unavailable.</p></div><div><strong>What to do next</strong><p>Check authentication-service health and environment logs, then rerun the API test. Do not change the test expectation until the dependency is available.</p></div></div>
+              <p class="finding-evidence"><strong>Evidence:</strong> HTTP 503 received instead of the expected locked-user response.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+    <template id="case-template"><article class="case"><div class="case-top"><div class="case-id"></div><span class="type"></span><span class="source"></span><button class="edit" aria-label="Edit test case">Edit</button></div><h3></h3><p class="expected"></p><div class="case-bottom"><span class="status">Pending review</span><div><button class="reject">Reject</button><button class="approve">Approve</button></div></div></article></template>
+    <script src="./app.js"></script>
+  </body>
+</html>

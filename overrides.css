@@ -1,0 +1,140 @@
+[hidden] {
+  display: none !important;
+}
+
+/* Let the Approved Suite use the full height of the side-by-side review area. */
+.automation > .script-panel:nth-child(2) {
+  align-self: stretch;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  min-height: 720px;
+}
+
+#approved-suite {
+  height: 100%;
+  min-height: 0;
+  resize: none;
+}
+
+/* Present every AI finding as a discrete diagnosis and next action. */
+.analysis-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.analysis-summary {
+  margin-bottom: 16px !important;
+}
+
+.analysis-findings {
+  display: grid;
+  gap: 28px;
+}
+
+.analysis-finding {
+  position: relative;
+  border: 1px solid #dfe5f0;
+  border-left: 4px solid #718bf4;
+  border-radius: 10px;
+  background: #fff;
+  padding: 14px 15px;
+}
+
+.analysis-finding:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  right: 18px;
+  bottom: -15px;
+  left: 18px;
+  border-bottom: 1px solid #cfd8ea;
+}
+
+.analysis-finding.assertion-finding {
+  border-left-color: #d7892e;
+}
+
+.analysis-finding.locator-finding {
+  border-left-color: #637ee8;
+}
+
+.analysis-finding.environment-finding {
+  border-left-color: #d46052;
+}
+
+.finding-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.finding-header h3 {
+  margin: 5px 0 0;
+  font-size: 14px;
+}
+
+.finding-kind,
+.finding-confidence {
+  display: inline-block;
+  border-radius: 999px;
+  padding: 4px 7px;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.finding-kind {
+  background: #eef2ff;
+  color: #4a61bd;
+}
+
+.finding-confidence {
+  flex: none;
+  background: #e8f7f0;
+  color: #18724d;
+}
+
+.finding-details {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-top: 13px;
+}
+
+.finding-details > div {
+  padding: 10px 11px;
+  border-radius: 7px;
+  background: #f8faff;
+}
+
+.finding-details strong,
+.finding-evidence strong {
+  font-size: 11px;
+  color: #364461;
+}
+
+.finding-details p,
+.finding-evidence {
+  margin: 5px 0 0 !important;
+  max-width: none !important;
+  font-size: 12px !important;
+  line-height: 1.5 !important;
+}
+
+.finding-evidence {
+  color: #69758c !important;
+}
+
+@media (max-width: 760px) {
+  .finding-header,
+  .finding-details {
+    display: block;
+  }
+
+  .finding-confidence {
+    margin-top: 8px;
+  }
+
+  .finding-details > div + div {
+    margin-top: 8px;
+  }
+}
